@@ -1,0 +1,6 @@
+{
+  "since": "2026-10-05",
+  "source": "OMH, prix à la pompe à Antananarivo",
+  "prices": { "petrol": 5300, "diesel": 4860 },
+  "consumption": { "car": 8.0, "moto": 2.5 }
+}
