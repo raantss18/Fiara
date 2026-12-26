@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre établissement dans F-iara — fiche gratuite</title>
+<meta name="description" content="Restaurant, hôtel, loisirs, commerce en Analamanga : complétez gratuitement la fiche de votre établissement dans F-iara (horaires, spécialités, photos).">
+<meta property="og:title" content="Votre établissement dans F-iara">
+<meta property="og:description" content="Horaires, spécialités, photos : complétez gratuitement votre fiche.">
+<meta property="og:image" content="https://f-iara.mg/assets/partage.png">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../fiche.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../"><img src="../assets/icone.png" alt=""><span class="nb">F-iara</span></a>
+  </header>
+  <main class="sheet-form">
+    <h1>Votre établissement dans <span class="nb">F-iara</span></h1>
+    <p class="lead">Les conducteurs d'Analamanga cherchent où manger, dormir, sortir et faire leurs courses. Dites-leur exactement ce que vous proposez : c'est gratuit.</p>
+    <p class="lead-en">Your place in <span class="nb">F-iara</span>: tell drivers exactly what you offer. It's free. You can write in English.</p>
+
+    <form id="fiche" novalidate>
+      <input type="hidden" id="lieu" name="lieu">
+      <label>Nom de l'établissement (obligatoire)
+        <input id="nom" name="nom" required maxlength="80" autocomplete="organization"></label>
+      <label>C'est…
+        <select id="genre" name="genre">
+          <option>Restaurant, café, bar</option>
+          <option>Hôtel, maison d'hôtes</option>
+          <option>Loisirs, sortie</option>
+          <option>Grande surface, commerce</option>
+          <option>Station, garage, autre service</option>
+        </select></label>
+      <label>Quartier et adresse
+        <input id="adresse" name="adresse" maxlength="120" placeholder="Ex. : 6 rue Rainitovo, Antsahavola"></label>
+      <label>Horaires d'ouverture
+        <input id="horaires" name="horaires" maxlength="160" placeholder="Ex. : lundi à samedi 11 h–22 h, fermé le dimanche"></label>
+      <label>Téléphone à afficher
+        <input id="tel" name="tel" type="tel" maxlength="20" autocomplete="tel"></label>
+      <label>Vos spécialités
+        <input id="specialites" name="specialites" maxlength="160" placeholder="Ex. : romazava, ravitoto, pizzas au feu de bois"></label>
+      <label>En deux phrases, ce qui vous rend unique
+        <textarea id="description" name="description" rows="3" maxlength="240"></textarea></label>
+      <label>Fourchette de prix
+        <input id="prix" name="prix" maxlength="60" placeholder="Ex. : plats de 8 000 à 25 000 Ar"></label>
+      <label>Votre page (Instagram, Facebook ou site)
+        <input id="page" name="page" type="url" maxlength="200" placeholder="https://"></label>
+      <label class="check"><input type="checkbox" id="accord" required>
+        Je suis le propriétaire ou son représentant, et j'autorise <span class="nb">F-iara</span> à afficher ces informations et les photos que j'envoie.</label>
+      <p class="form-error" id="erreur" role="alert" hidden>Indiquez le nom de l'établissement et cochez la case d'accord.</p>
+      <button class="download" type="submit"><span>Envoyer par WhatsApp<small>Ajoutez ensuite vos photos dans la conversation</small></span></button>
+    </form>
+
+    <section class="sheet-how">
+      <h2>Comment ça se passe</h2>
+      <ol>
+        <li>Vous envoyez ce formulaire et jusqu'à 5 photos par WhatsApp.</li>
+        <li>Antsa, qui développe <span class="nb">F-iara</span>, vérifie et publie votre fiche sous quelques jours.</li>
+        <li>Votre fiche porte la mention « complétée par l'établissement ». Vous pouvez la corriger ou la retirer quand vous voulez, de la même façon.</li>
+      </ol>
+      <p>Rien n'est copié depuis Instagram, Facebook ou un annuaire : <span class="nb">F-iara</span> n'affiche que ce que vous envoyez, et un bouton vers votre propre page.</p>
+    </section>
+  </main>
+  <footer><p class="legal">© Antsa Malala RANIRIAMANJAKA. <a href="../"><span class="nb">F-iara</span></a></p></footer>
+</div>
+</body>
+</html>
