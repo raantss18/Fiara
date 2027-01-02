@@ -1,0 +1,940 @@
+@font-face {
+  font-family: "Overpass";
+  src: url("assets/Overpass.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --green: #25705f;
+  --green-dark: #17493e;
+  --green-tint: #e3f0ec;
+  --plate: #ffffff;
+  --ink: #12332b;
+  --ink-soft: #4a5f59;
+  --paper: #f1f4ef;
+  --grey: #b8bfbc;
+  --high: #1fa971;
+  --medium: #f2c230;
+  --low: #f08a24;
+  --free: #3d8bd9;
+  --jam: #9e2a2b;
+  --radius: 28px;
+  --border: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Overpass", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--green); text-underline-offset: 3px; }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* ---- Top bar ----------------------------------------------------------- */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand img { width: 40px; height: 40px; }
+
+/* The name never breaks in two, whatever the width. */
+.nb { white-space: nowrap; }
+
+.brand { white-space: nowrap; flex: none; }
+
+.lang { font-weight: 700; font-size: 16px; }
+
+/* ---- The real photo: the road, the phone on its holder ------------------ */
+
+.road-photo { margin: 4px 0 0; }
+
+.road-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 44px;
+  border: var(--border) solid var(--plate);
+  box-shadow: 0 0 0 3px var(--green), 0 14px 40px rgba(18, 51, 43, 0.18);
+}
+
+.road-photo figcaption { margin: 10px 14px 0; font-size: 14px; color: var(--ink-soft); }
+
+.road-photo + .hero { padding-top: 18px; }
+
+/* ---- Hero: the page opens on a road sign ------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 24px 0 64px;
+}
+
+.sign {
+  background: var(--plate);
+  border: var(--border) solid var(--green);
+  border-radius: 44px;
+  padding: 36px 40px 40px;
+  box-shadow: 0 14px 40px rgba(18, 51, 43, 0.14);
+}
+
+.sign-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sign-p {
+  font-weight: 900;
+  font-size: clamp(96px, 16vw, 150px);
+  line-height: 0.82;
+  color: var(--green);
+}
+
+.sign-arrow { width: clamp(56px, 9vw, 84px); margin-top: 8px; }
+
+/* The first thing said: it works without network (signal bars, struck). */
+.sign-off { width: clamp(84px, 14vw, 128px); }
+
+h1 {
+  margin: 22px 0 12px;
+  font-weight: 900;
+  font-size: clamp(34px, 5.4vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+.lead { margin: 0 0 26px; font-size: 20px; color: var(--ink-soft); max-width: 34em; }
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 26px;
+  border-radius: 20px;
+  background: var(--green);
+  color: var(--plate);
+  font-weight: 800;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.download:hover { background: var(--green-dark); }
+
+.download small { display: block; font-weight: 600; font-size: 14px; opacity: 0.85; }
+
+.download-alt { margin: 14px 0 0; font-size: 15px; color: var(--ink-soft); }
+
+.soon {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 20px;
+  background: var(--green-tint);
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+/* ---- Download + QR side by side (the QR is for a visit from a computer) */
+
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; margin-top: 6px; scroll-margin-top: 16px; }
+
+.get-main { flex: 1 1 320px; }
+
+.get-qr { display: flex; align-items: center; gap: 14px; margin: 0; max-width: 260px; }
+
+.get-qr img {
+  width: 108px;
+  height: 108px;
+  padding: 6px;
+  border: 4px solid var(--green);
+  border-radius: 18px;
+  background: var(--plate);
+  image-rendering: pixelated;
+}
+
+.get-qr figcaption { font-size: 15px; font-weight: 700; color: var(--ink-soft); line-height: 1.35; }
+
+@media (max-width: 700px) { .get-qr { display: none; } }
+
+/* ---- Sections ---------------------------------------------------------- */
+
+section { padding: 56px 0; }
+
+section + section { border-top: 2px solid #dde3dc; }
+
+h2 {
+  margin: 0 0 18px;
+  font-weight: 900;
+  font-size: clamp(28px, 3.6vw, 38px);
+  line-height: 1.1;
+}
+
+.nav { display: flex; align-items: center; gap: 22px; }
+
+.nav a { font-weight: 700; font-size: 16px; white-space: nowrap; }
+
+.nav a.nav-get {
+  padding: 9px 16px;
+  border-radius: 14px;
+  background: var(--green);
+  color: var(--plate);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.nav a.nav-get:hover { background: var(--green-dark); }
+
+@media (max-width: 940px) { .nav-more { display: none; } }
+
+/* A phone: the name, the other language, the download. Nothing wraps. */
+@media (max-width: 720px) {
+  .nav { gap: 14px; }
+  .nav-in { display: none; }
+}
+
+@media (max-width: 350px) {
+  .wrap { padding: 0 14px; }
+  .brand { gap: 8px; font-size: 20px; }
+  .brand img { width: 34px; height: 34px; }
+  .nav { gap: 10px; }
+  .nav a.nav-get { padding: 8px 11px; font-size: 15px; }
+}
+
+/* ---- Partners: the reverse plate, right under the announcement -------- */
+
+.partners {
+  margin: 0 0 8px;
+  padding: 40px 40px 36px;
+  background: var(--green);
+  color: var(--plate);
+  border-radius: 44px;
+  border: var(--border) solid var(--plate);
+  box-shadow: 0 0 0 3px var(--green), 0 14px 40px rgba(18, 51, 43, 0.18);
+}
+
+.partners + section { border-top: 0; }
+
+.partners h2 { max-width: 20em; }
+
+.partners-lead { margin: 0 0 28px; font-size: 20px; max-width: 36em; opacity: 0.92; }
+
+.offers {
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.offers li { padding: 4px 26px 0; border-left: 2px solid rgba(255, 255, 255, 0.35); }
+
+.offers li:first-child { padding-left: 0; border-left: 0; }
+
+.offers h3 { margin: 0 0 6px; font-size: 21px; font-weight: 900; }
+
+.offers p { margin: 0; font-size: 17px; opacity: 0.9; }
+
+.partners-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+
+.partners-cta p { margin: 0; font-size: 16px; max-width: 30em; opacity: 0.9; }
+
+.cta {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 20px;
+  background: var(--plate);
+  color: var(--green-dark);
+  font-weight: 900;
+  font-size: 19px;
+  text-decoration: none;
+}
+
+.cta:hover { background: var(--green-tint); }
+
+.partners a:focus-visible { outline-color: var(--plate); }
+
+/* ---- What Fiara does: six short lines, each with its sign ------------- */
+
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 32px;
+}
+
+.features svg {
+  width: 44px;
+  height: 44px;
+  padding: 7px;
+  border: 4px solid var(--green);
+  border-radius: 14px;
+  background: var(--plate);
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.features h3 { margin: 12px 0 4px; font-size: 20px; font-weight: 800; }
+
+.features p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+
+.shots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(18, 51, 43, 0.14);
+}
+
+.privacy p { margin: 0; max-width: 40em; font-size: 19px; }
+
+.releases { display: grid; gap: 22px; max-width: 46em; }
+
+.release h3 { margin: 0; font-size: 21px; font-weight: 800; }
+
+.release time { color: var(--ink-soft); font-size: 15px; }
+
+.release p { margin: 6px 0 0; }
+
+.all { margin: 22px 0 0; font-weight: 700; }
+
+.checksum { font-size: 14px; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+footer { padding: 40px 0 48px; border-top: 2px solid #dde3dc; font-size: 16px; color: var(--ink-soft); }
+
+footer p { margin: 0 0 12px; max-width: 40em; }
+
+.contact { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+.contact a { font-weight: 700; }
+
+.legal { font-size: 14px; }
+
+/* ---- Other projects (page /projets/) -------------------------------- */
+
+.nav-more { white-space: nowrap; }
+
+.p-hero { padding: 24px 0 40px; }
+
+.p-hero h1 { margin-top: 8px; max-width: 14em; }
+
+.p-index ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.p-index a {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 3px solid var(--green);
+  border-radius: 999px;
+  background: var(--plate);
+  font-weight: 800;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.p-index a:hover { background: var(--green-tint); }
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 48px 0 52px;
+  border-top: 2px solid #dde3dc;
+  scroll-margin-top: 12px;
+}
+
+.project-text { max-width: 38em; }
+
+.project h2 { margin: 0 0 6px; }
+
+.project h2::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 8px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+  background: var(--accent, var(--green));
+}
+
+.project-lead { margin: 0 0 10px; font-size: 21px; font-weight: 700; line-height: 1.35; }
+
+.project-text p { margin: 0 0 12px; }
+
+.facts { list-style: none; margin: 4px 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+
+.facts li {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--green-tint);
+  color: var(--green-dark);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.go {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 3px solid var(--green);
+  border-radius: 18px;
+  background: var(--green);
+  color: var(--plate);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.go:hover { background: var(--green-dark); border-color: var(--green-dark); }
+
+.carousel { position: relative; margin-top: 26px; }
+
+.rail-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 12px; }
+
+.rail-buttons[hidden], .rail-buttons button[hidden] { display: none; }
+
+.rail-buttons button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 3px solid var(--green);
+  border-radius: 50%;
+  background: var(--plate);
+  color: var(--green);
+  font: 900 26px/1 "Overpass", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.rail-buttons .rb-pause { font-size: 15px; letter-spacing: -1px; }
+
+.rail-buttons button:hover:not(:disabled) { background: var(--green-tint); }
+
+.rail-buttons button:disabled { opacity: 0.35; cursor: default; }
+
+/* The strip of screenshots: swiped with a finger, scrolled with the arrows. */
+.rail {
+  position: relative;
+  align-items: flex-start;
+  list-style: none;
+  margin: 0;
+  padding: 4px 4px 18px;
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 4px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--grey) transparent;
+}
+
+.rail:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 12px; }
+
+.shot { flex: none; scroll-snap-align: start; }
+
+.shot figure { margin: 0; display: grid; gap: 10px; }
+
+.shot img {
+  height: clamp(250px, 40vw, 400px);
+  width: auto;
+  max-width: none;
+  background: var(--plate);
+}
+
+.shot.wide img, .shot.page img {
+  border: 2px solid #d5ddd6;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(18, 51, 43, 0.12);
+}
+
+.shot.phone img {
+  border: 8px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 12px 30px rgba(18, 51, 43, 0.18);
+}
+
+.shot figcaption {
+  width: 0;
+  min-width: 100%;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* F-iara's own screenshots, inside the sign, above the download button. */
+.sign .carousel { margin: 0 0 26px; }
+
+.sign .shot.phone img { height: clamp(300px, 34vw, 380px); }
+
+.sign .lead { margin-bottom: 0; }
+
+/* ---- Small screens ----------------------------------------------------- */
+
+@media (max-width: 820px) {
+  .hero { padding-bottom: 40px; }
+  .features { grid-template-columns: 1fr 1fr; }
+  .shots { grid-template-columns: 1fr; gap: 20px; max-width: 520px; }
+  .sign { padding: 26px 24px 30px; border-radius: 34px; }
+  .partners { padding: 30px 22px 28px; border-radius: 34px; }
+  .offers { grid-template-columns: 1fr; gap: 20px; }
+  .offers li { padding: 0; border-left: 0; }
+}
+
+@media (max-width: 820px) {
+  .project .rail { margin: 0 -20px; padding: 4px 20px 18px; scroll-padding: 0 20px; gap: 16px; }
+  .sign .rail { margin: 0 -24px; padding: 4px 24px 18px; scroll-padding: 0 24px; gap: 14px; }
+  .sign .shot.phone img { height: min(56vh, 400px); }
+  .rail-buttons button { width: 42px; height: 42px; }
+  .rail { align-items: center; }
+  .shot.wide img { height: auto; width: min(86vw, 560px); }
+  .shot.page img { height: min(50vh, 360px); }
+  .shot.phone img { height: min(50vh, 360px); border-width: 6px; border-radius: 22px; }
+}
+
+@media (max-width: 520px) {
+  .features { grid-template-columns: 1fr; gap: 26px; }
+  .nav { gap: 14px; }
+  .nav-more { display: none; }
+  .project-lead { font-size: 19px; }
+  .p-index ul { gap: 8px; }
+  .p-index a { padding: 5px 12px; border-width: 2px; font-size: 15px; }
+  .project { padding: 36px 0 40px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .download { transition: background 0.15s; }
+}
+
+/* ---- How it works: four kilometre markers along a road ---------------- */
+
+.usage-lead { margin: -6px 0 30px; font-size: 19px; color: var(--ink-soft); max-width: 36em; }
+
+.road {
+  --asphalt: #2e3b37;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* The road itself: asphalt with a dashed centre line, behind the markers. */
+.road::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  top: 58px;
+  height: 22px;
+  border-radius: 11px;
+  background:
+    repeating-linear-gradient(90deg, #f2f2ea 0 26px, transparent 26px 48px) center / 100% 3px no-repeat,
+    var(--asphalt);
+}
+
+.road li { position: relative; }
+
+/* A Malagasy-style roadside marker: white stone, coloured cap, big number. */
+.km {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: end center;
+  width: 78px;
+  height: 104px;
+  margin: 0 0 18px 6px;
+  padding-bottom: 12px;
+  border: 4px solid var(--ink);
+  border-radius: 40px 40px 10px 10px;
+  background: linear-gradient(var(--green) 0 34%, var(--plate) 34%);
+  box-shadow: 0 8px 0 -2px rgba(18, 51, 43, 0.18);
+}
+
+.km b { font-size: 40px; font-weight: 900; line-height: 1; color: var(--ink); }
+
+.road h3 { margin: 0 0 6px; font-size: 21px; font-weight: 900; }
+
+.road p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+
+@media (max-width: 860px) {
+  .road { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-left: 104px; }
+  .road::before {
+    left: 21px;
+    right: auto;
+    top: -10px;
+    bottom: -10px;
+    width: 22px;
+    height: auto;
+    background:
+      repeating-linear-gradient(180deg, #f2f2ea 0 22px, transparent 22px 40px) center / 3px 100% no-repeat,
+      var(--asphalt);
+  }
+  .km { position: absolute; left: -104px; top: 0; width: 64px; height: 86px; margin: 0; }
+  .km b { font-size: 32px; }
+  .road li { min-height: 92px; }
+}
+
+/* ---- Smarter every day: the real cards of the app, drawn in HTML ------- */
+
+.smart-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 26px;
+}
+
+.smart h3 { margin: 16px 0 4px; font-size: 20px; font-weight: 800; }
+
+.smart article > p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+
+.mock {
+  height: 168px;
+  overflow: hidden;
+  padding: 16px 16px 14px;
+  border: 3px solid var(--green);
+  border-radius: 22px;
+  background: var(--plate);
+  box-shadow: 0 10px 26px rgba(18, 51, 43, 0.12);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.mock p { margin: 0; }
+
+.mock-t { font-weight: 800; font-size: 17px; }
+
+.mock-s { color: var(--ink-soft); margin-top: 2px !important; }
+
+.mock-go {
+  margin-top: 14px !important;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--green-tint);
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+.mock-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.mock-stats p { display: flex; flex-direction: column; }
+
+.mock-stats b { font-size: 22px; font-weight: 900; }
+
+.mock-stats p:nth-child(2) b { color: var(--jam); }
+
+.mock-stats span { font-size: 13px; color: var(--ink-soft); }
+
+.mock-stats .wide { grid-column: 1 / -1; padding-top: 8px; border-top: 2px dashed #dde3dc; }
+
+.mock-stats .wide b { color: var(--green-dark); }
+
+.mock-share { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+
+.mock-share img { width: 84px; height: 84px; image-rendering: pixelated; }
+
+.mock-share p, .mock-radio p { font-weight: 800; color: var(--green-dark); }
+
+.mock-radio { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+
+.mock-radio svg {
+  width: 52px;
+  height: 52px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--free);
+  fill: none;
+  stroke: var(--plate);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 960px) { .smart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (max-width: 560px) { .smart-grid { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* ---- Owner sheet form (/fiche/) ---------------------------------------- */
+
+.sheet-form { max-width: 640px; padding: 16px 0 56px; }
+
+.sheet-form h1 { margin-top: 8px; }
+
+.lead-en { margin: -14px 0 26px; color: var(--ink-soft); font-size: 16px; }
+
+.sheet-form form { display: grid; gap: 18px; }
+
+.sheet-form label { display: grid; gap: 6px; font-weight: 700; font-size: 17px; }
+
+.sheet-form input, .sheet-form select, .sheet-form textarea {
+  font: inherit;
+  font-weight: 500;
+  padding: 12px 14px;
+  border: 3px solid var(--green);
+  border-radius: 16px;
+  background: var(--plate);
+  color: var(--ink);
+  width: 100%;
+}
+
+.sheet-form input:focus-visible, .sheet-form select:focus-visible, .sheet-form textarea:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.sheet-form .check { grid-template-columns: 28px 1fr; align-items: start; font-weight: 500; }
+
+.sheet-form .check input { width: 24px; height: 24px; padding: 0; accent-color: var(--green); }
+
+.sheet-form button { border: 0; cursor: pointer; justify-self: start; font-family: inherit; }
+
+.form-error { margin: 0; color: var(--jam); font-weight: 700; }
+
+.sheet-how { margin-top: 24px; }
+
+.sheet-how li { margin-bottom: 8px; }
+
+/* ---- Announcement: « Autour de moi », a motorway direction sign ---------- */
+
+.around {
+  margin: 0 0 40px;
+  padding: 36px 40px 32px;
+  border-radius: 44px;
+  background: var(--ink);
+  color: var(--plate);
+  border-top: 0;
+}
+
+.around + section { border-top: 0; }
+
+.around-kicker {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: var(--medium);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.around h2 { font-size: clamp(30px, 4.6vw, 50px); max-width: 16em; }
+
+.around-lead { margin: 0 0 26px; font-size: 20px; max-width: 36em; opacity: 0.92; }
+
+/* The sign: green plate, white border, one destination per line. */
+.around-sign {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 10px 26px;
+  max-width: 620px;
+  background: var(--green);
+  border: 5px solid var(--plate);
+  border-radius: 26px;
+  box-shadow: 0 0 0 3px var(--green);
+}
+
+.around-sign li {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.around-sign li:first-child { border-top: 0; }
+
+.around-sign svg {
+  width: 56px;
+  height: 56px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--plate);
+  fill: none;
+  stroke: var(--green-dark);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.around-what { font-weight: 900; font-size: clamp(24px, 4vw, 34px); line-height: 1; }
+
+.around-count { font-size: 17px; white-space: nowrap; opacity: 0.95; }
+
+.around-count b { font-size: clamp(22px, 3.4vw, 30px); font-weight: 900; }
+
+.around-facts { margin: 0 0 10px; max-width: 36em; font-size: 18px; }
+
+.around-owner { margin: 0; font-weight: 800; }
+
+.around-owner a { color: #9ee0ca; }
+
+.around a:focus-visible { outline-color: var(--plate); }
+
+@media (max-width: 560px) {
+  .around { padding: 28px 22px 26px; border-radius: 32px; }
+  .around-sign { padding: 6px 16px; }
+  .around-sign li { grid-template-columns: 46px 1fr auto; gap: 12px; }
+  .around-sign svg { width: 46px; height: 46px; padding: 7px; }
+  /* The number above its word: nothing is cut on a narrow phone. */
+  .around-count { display: grid; justify-items: end; font-size: 14px; line-height: 1.1; }
+}
+
+/* ---- What changes with F-iara: the usual way, then ours ---------------- */
+
+.differ-rows { display: grid; gap: 14px; }
+
+.differ-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 14px;
+}
+
+.differ-row h3 { margin: 0; align-self: center; font-size: 22px; font-weight: 900; line-height: 1.15; }
+
+.differ-row p { margin: 0; padding: 16px 20px 15px; border-radius: 20px; font-size: 17px; line-height: 1.45; }
+
+.differ-tag { display: block; margin-bottom: 2px; font-size: 14px; font-weight: 800; }
+
+.differ-usual { background: #dfe4de; color: var(--ink-soft); }
+
+.differ-here { background: var(--plate); border: 4px solid var(--green); padding: 12px 16px 11px; font-weight: 600; }
+
+.differ-here .differ-tag { color: var(--green); }
+
+@media (max-width: 760px) {
+  .differ-rows { gap: 26px; }
+  .differ-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
+/* ---- Ask F-iara: a question, its answer card (no script) --------------- */
+
+.ask-demo {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ask-demo legend { margin-bottom: 12px; padding: 0; font-size: 16px; font-weight: 800; color: var(--ink-soft); }
+
+.ask-demo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.ask-demo label {
+  padding: 9px 18px 8px;
+  border: 3px solid var(--green);
+  border-radius: 999px;
+  background: var(--plate);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ask-demo input:checked + label { background: var(--green); color: var(--plate); }
+
+.ask-demo input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.ask-screen { flex: 1 0 100%; max-width: 540px; margin-top: 12px; }
+
+.ask-card {
+  display: none;
+  padding: 18px 20px 20px;
+  border: var(--border) solid var(--ink);
+  border-radius: 32px;
+  background: var(--plate);
+  box-shadow: 0 14px 40px rgba(18, 51, 43, 0.14);
+}
+
+#ask-0:checked ~ .ask-screen [data-for="ask-0"],
+#ask-1:checked ~ .ask-screen [data-for="ask-1"],
+#ask-2:checked ~ .ask-screen [data-for="ask-2"],
+#ask-3:checked ~ .ask-screen [data-for="ask-3"],
+#ask-4:checked ~ .ask-screen [data-for="ask-4"],
+#ask-5:checked ~ .ask-screen [data-for="ask-5"] { display: block; }
+
+.ask-card p { margin: 0; }
+
+.ask-q {
+  padding: 10px 16px 9px;
+  border: 2px solid var(--grey);
+  border-radius: 14px;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+.ask-h { margin-top: 16px !important; font-size: 21px; font-weight: 900; line-height: 1.2; }
+
+.ask-l { margin-top: 4px !important; font-size: 17px; color: var(--ink-soft); }
+
+.ask-a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px !important; }
+
+.ask-a span {
+  padding: 8px 18px 7px;
+  border-radius: 14px;
+  background: var(--green-tint);
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+.ask-a span:last-child { background: var(--green); color: var(--plate); }
+
+.ask-note { margin: 18px 0 0; max-width: 40em; font-size: 15px; color: var(--ink-soft); }
+
+.around-ask { margin: 0 0 12px; max-width: 36em; font-size: 18px; font-weight: 700; }
